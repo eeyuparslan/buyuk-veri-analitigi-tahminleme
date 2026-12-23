@@ -1,0 +1,158 @@
+﻿@using System.Globalization
+
+<div class="col-lg-9 col-md-8">
+    <div class="card product-report">
+        <div class="header">
+            <h2>
+                Sipariş Rapor Grafiği
+                <small>Bugünkü Tamamlanan / İptal Edilen ve Kargodaki Sipariş Tutarları</small>
+            </h2>
+        </div>
+
+        <div class="body">
+
+            <!-- ÜST BİLGİ KARTLARI -->
+            <div class="row clearfix m-b-15">
+
+                <!-- TAMAMLANAN -->
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="icon l-amber">
+                        <i class="zmdi zmdi-chart-donut"></i>
+                    </div>
+                    <div class="col-in">
+                        <h4 class="counter m-b-0">
+                            @(Convert.ToDecimal(ViewBag.TodaySales)
+                                 .ToString("N0", new CultureInfo("tr-TR"))) €
+                        
+                        </h4>
+                        <small class="text-muted m-t-0">Tamamlanan Satışlar</small>
+                    </div>
+                </div>
+
+                <!-- HAZIRLANAN -->
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="icon l-turquoise">
+                        <i class="zmdi zmdi-chart"></i>
+                    </div>
+                    <div class="col-in">
+                        <h4 class="counter m-b-0">
+                            @(Convert.ToDecimal(ViewBag.TodaySalesPreparing)
+                            .ToString("N0", new CultureInfo("tr-TR"))) €
+                        </h4>
+                        <small class="text-muted m-t-0">Hazırlanan Sipariş Tutarı</small>
+                    </div>
+                </div>
+
+                <!-- KARGODAKİ -->
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="icon l-parpl">
+                        <i class="zmdi zmdi-card"></i>
+                    </div>
+                    <div class="col-in">
+                        <h4 class="counter m-b-0">
+                            @(Convert.ToDecimal(ViewBag.TodaySalesShipped)
+                            .ToString("N0", new CultureInfo("tr-TR"))) €
+                        </h4>
+                        <small class="text-muted m-t-0">Kargodaki Sipariş Tutarı</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- GRAFİK -->
+            <div class="card">
+                <div class="body">
+                    <h4>Son 6 Aylık Satış Durumları</h4>
+                    <canvas id="salesStatusChart"></canvas>
+                </div>
+            </div>
+
+            <!-- CHART JS -->
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+            <script>
+                // Backend'den gelen veri
+                var salesData = @Html.Raw(ViewBag.MonthlySalesJson);
+
+                // Aylar
+                const months = [...new Set(salesData.map(x => x.Ay))];
+
+                // Durumlara göre veriler
+                const tamamlanan = months.map(m => {
+                    const rec = salesData.find(x => x.Ay === m && x.Durum === "Teslim Edildi");
+                    return rec ? rec.SatisAdedi : 0;
+                });
+
+                const iptal = months.map(m => {
+                    const rec = salesData.find(x => x.Ay === m && x.Durum === "İptal Edildi");
+                    return rec ? rec.SatisAdedi : 0;
+                });
+
+                const kargoda = months.map(m => {
+                    const rec = salesData.find(x => x.Ay === m && x.Durum === "Yolda");
+                    return rec ? rec.SatisAdedi : 0;
+                });
+
+                const ctx = document.getElementById('salesStatusChart').getContext('2d');
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: months,
+                        datasets: [
+                            {
+                                label: 'Tamamlanan Satışlar',
+                                data: tamamlanan,
+                                fill: true,
+                                backgroundColor: 'rgba(76, 175, 80, 0.2)',
+                                borderColor: 'rgba(76, 175, 80, 1)',
+                                borderWidth: 2,
+                                tension: 0.4
+                            },
+                            {
+                                label: 'İptal Edilen Satışlar',
+                                data: iptal,
+                                fill: true,
+                                backgroundColor: 'rgba(244, 67, 54, 0.2)',
+                                borderColor: 'rgba(244, 67, 54, 1)',
+                                borderWidth: 2,
+                                tension: 0.4
+                            },
+                            {
+                                label: 'Kargodaki Satışlar',
+                                data: kargoda,
+                                fill: true,
+                                backgroundColor: 'rgba(255, 193, 7, 0.2)',
+                                borderColor: 'rgba(255, 193, 7, 1)',
+                                borderWidth: 2,
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    usePointStyle: true
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: ctx =>
+                                        `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('tr-TR')} adet`
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            </script>
+
+        </div>
+    </div>
+</div>
