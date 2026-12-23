@@ -12,7 +12,6 @@ Satış, sipariş ve müşteri verilerini tek panelde toplayan **ASP.NET Core MV
 ## 📑 İçindekiler
 
 - [Özellikler](#-özellikler)
-- [Ekran Görüntüleri](#-ekran-görüntüleri)
 - [Teknolojiler](#-teknolojiler)
 - [Mimari](#-mimari)
 - [Yapay Zeka ve ML](#-yapay-zeka-ve-ml)
