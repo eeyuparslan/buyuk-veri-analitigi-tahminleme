@@ -1,4 +1,4 @@
-# Büyük Veri Analitiği, Veri Görselleştirme ve Satış Tahminleme
+# 📊 Büyük Veri Analitiği, Veri Görselleştirme ve Satış Tahminleme
 
 ![.NET 6](https://img.shields.io/badge/.NET-6.0-512BD4?logo=dotnet&logoColor=white)
 ![ASP.NET Core MVC](https://img.shields.io/badge/ASP.NET%20Core-MVC-512BD4)
@@ -7,101 +7,152 @@
 ![ML.NET](https://img.shields.io/badge/ML.NET-5.0-blue)
 ![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991?logo=openai&logoColor=white)
 
-ASP.NET Core MVC ile geliştirilmiş kapsamlı bir satış ve pazarlama yönetim paneli. Sipariş, müşteri, ürün ve yorum verilerini yönetir; ML.NET ile zaman serisi tahminlemesi ve sadakat skoru analizi yapar; OpenAI GPT-4o-mini ile müşteriye özel profil ve pazarlama önerileri üretir.
+Satış, sipariş ve müşteri verilerini tek panelde toplayan **ASP.NET Core MVC** uygulaması. Verileri görselleştirir, **ML.NET** ile satış tahmini ve sadakat analizi yapar, **OpenAI** ile müşteriye özel pazarlama önerileri üretir.
 
-## İçindekiler
+## 📑 İçindekiler
 
-- [Proje Detayları](#proje-detayları)
-- [Özellikler](#özellikler)
-- [Kullanılan Teknolojiler](#kullanılan-teknolojiler)
-- [Veri Modeli](#veri-modeli)
-- [Proje Yapısı](#proje-yapısı)
-- [Yapay Zeka ve ML Entegrasyonları](#yapay-zeka-ve-ml-entegrasyonları)
-- [Sayfalar](#sayfalar)
-- [Ekran Görüntüleri](#ekran-görüntüleri)
-- [Kurulum ve Çalıştırma](#kurulum-ve-çalıştırma)
+- [Özellikler](#-özellikler)
+- [Ekran Görüntüleri](#-ekran-görüntüleri)
+- [Teknolojiler](#-teknolojiler)
+- [Mimari](#-mimari)
+- [Yapay Zeka ve ML](#-yapay-zeka-ve-ml)
+- [Kurulum](#-kurulum)
+- [Sayfalar](#-sayfalar)
+- [Yol Haritası](#-yol-haritası)
 
-## Proje Detayları
-
-Büyük ölçekli satış, sipariş ve müşteri verilerini tek bir panelde toplayarak görselleştirmelere, istatistiksel özetlere ve tahminlere dönüştüren uygulama. Kural tabanlı RFM analizi, makine öğrenmesi modelleri ve üretken yapay zeka entegrasyonu bir arada sunulur.
-
-## Özellikler
+## ✨ Özellikler
 
 | Modül | Açıklama |
 |---|---|
-| **Dashboard** | KPI kartları, sipariş durumu grafikleri, ülke istatistikleri, harita, düşük stoklu ürünler ve son yorumlar |
+| **Dashboard** | KPI kartları, sipariş durumu grafikleri, ülke haritası, düşük stoklu ürünler, son yorumlar |
 | **Yönetim** | Kategori, müşteri, ürün, sipariş ve yorum ekranları |
 | **Müşteri Analitiği** | Segmentasyon, şehir ve kategori bazlı analizler |
-| **Ödeme Yöntemi Tahmini** | 2025 verisinden 2026'nın ilk 3 ayı için sipariş adedi tahmini (SSA) |
-| **Almanya Şehir Tahmini** | 2023–2025 verisinden şehir bazlı 2026 sipariş tahmini (SSA) |
-| **İtalya Sadakat Skoru** | Kural tabanlı RFM skoru (%40 yenilik, %30 sıklık, %30 harcama) ve ML.NET SDCA regresyonu |
-| **AI Müşteri Analizi** | Müşterinin son 20 siparişinden GPT-4o-mini ile profil ve pazarlama önerileri |
+| **Satış Tahmini** | Ödeme yöntemi ve Almanya şehirleri için sipariş tahmini |
+| **Sadakat Analizi** | İtalya müşterileri için RFM tabanlı sadakat skoru |
+| **AI Müşteri Analizi** | Sipariş geçmişinden müşteri profili ve pazarlama önerileri |
 | **İstatistikler** | Satış, ürün, müşteri ve kategori özetleri |
 
-## Kullanılan Teknolojiler
 
-- **.NET 6, ASP.NET Core MVC** (Razor, ViewComponent)
-- **Entity Framework Core 6, SQL Server**
-- **ML.NET 5** (Microsoft.ML, Microsoft.ML.TimeSeries)
-- **OpenAI Chat Completions API**
-- **Bootstrap, Chart.js, ApexCharts, Leaflet**
+## 🛠 Teknolojiler
 
-## Veri Modeli
-
-| Tablo | İlişki |
+| Katman | Kullanılan |
 |---|---|
-| `Category` | Birden çok ürün içerir |
-| `Product` | Bir kategoriye aittir |
-| `Customer` | Birden çok sipariş ve yorum içerir |
-| `Order` | Bir müşteri ve bir ürüne bağlıdır |
-| `Review` | Bir müşteri ve bir ürüne bağlıdır |
+| Backend | .NET 6, ASP.NET Core MVC, ViewComponent |
+| Veri | Entity Framework Core 6, SQL Server |
+| Makine Öğrenmesi | ML.NET 5 (TimeSeries, SDCA) |
+| Yapay Zeka | OpenAI Chat Completions API (GPT-4o-mini) |
+| Arayüz | Razor, Bootstrap, Chart.js, ApexCharts, Leaflet |
 
-## Proje Yapısı
+## 🏗 Mimari
+
+```mermaid
+flowchart LR
+    U[Kullanıcı] --> W[ASP.NET Core MVC]
+    W --> E[EF Core] --> D[(SQL Server)]
+    W --> M[ML.NET]
+    W --> O[OpenAI API]
+```
+
+### Veri Modeli
+
+```mermaid
+erDiagram
+    Category ||--o{ Product : icerir
+    Product ||--o{ Order : siparis_edilir
+    Customer ||--o{ Order : verir
+    Product ||--o{ Review : alir
+    Customer ||--o{ Review : yazar
+```
+
+### Proje Yapısı
 
 ```text
-Context/         EF Core DbContext
-Controllers/     MVC controller'ları
-Dtos/            Grafik, tahmin ve sadakat veri modelleri
-Entities/        Veritabanı varlıkları
-Models/          View modelleri
-ViewComponents/  Panel bileşenleri
-Views/           Razor sayfaları
-wwwroot/         Statik dosyalar, tema, ML modeli
+├── Context/          EF Core DbContext
+├── Controllers/      MVC controller'ları
+├── Dtos/             Grafik, tahmin ve sadakat veri modelleri
+├── Entities/         Veritabanı varlıkları
+├── Models/           View modelleri
+├── ViewComponents/   Panel bileşenleri
+├── Views/            Razor sayfaları
+└── wwwroot/          Statik dosyalar, tema, ML modeli
+```
 
+## 🤖 Yapay Zeka ve ML
 
-Yapay Zeka ve ML Entegrasyonları
-Zaman Serisi Tahminlemesi (SSA): 2025 siparişlerinden 2026 ilk çeyrek ödeme yöntemi tahmini; 2023–2025 verilerinden Almanya şehir bazlı 2026 sipariş tahmini.
-Sadakat Skoru Analizi: Kural tabanlı RFM ağırlıkları (%40 yenilik, %30 sıklık, %30 harcama) ve ML.NET SDCA regresyon modeli.
-AI Müşteri Analizi: Müşterinin son 20 siparişi OpenAI Chat Completions API (GPT-4o-mini) ile işlenerek profil ve pazarlama aksiyon önerilerine dönüştürülür.
-Sayfalar
-Adres	İçerik
-/Dashboard/Index	Ana panel
-/CustomerAnalytics/Index	Müşteri analitiği
-/CustomerDetail/Index/{id}	Müşteri detayı ve AI analizi
-/Forecast/PaymentMethodForecast	Ödeme yöntemi tahmini
-/Forecast/GermanyCitiesForecast	Almanya şehir tahmini
-/CustomerLoyalty/ItalyLoyaltyScore	Sadakat skoru
-/CustomerLoyalty/ItalyLoyaltyScoreWithML	ML ile sadakat skoru
-Ekran Görüntüleri
+### Zaman Serisi Tahmini (SSA)
+- **Ödeme yöntemleri:** 2025 verisinden 2026'nın ilk 3 ayı
+- **Almanya şehirleri:** 2023–2025 verisinden 2026 sipariş adedi
 
-Buraya ekran görüntüleri eklenecek.
+### Sadakat Skoru
 
-Kurulum ve Çalıştırma
+| Ölçüt | Ağırlık |
+|---|---|
+| Yenilik (son sipariş tarihi) | %40 |
+| Sıklık (sipariş sayısı) | %30 |
+| Harcama (toplam tutar) | %30 |
 
-Gereksinimler: .NET 6 SDK, SQL Server (Express yeterli), OpenAI API anahtarı.
+ML.NET SDCA regresyon modeli, yenilik, sıklık ve harcama değerlerinden bu kural tabanlı skoru tahmin etmeyi öğrenir.
 
-Depoyu klonlayın:
-git clone [https://github.com/eeyuparslan/buyuk-veri-analitigi-tahminleme.git](https://github.com/eeyuparslan/buyuk-veri-analitigi-tahminleme.git)
+### AI Müşteri Analizi
+Müşterinin son 20 siparişi GPT-4o-mini'ye gönderilir ve profil, ürün tercihleri, harcama davranışı ve pazarlama önerileri üretilir.
+
+> ⚠️ Müşteri adı ve sipariş geçmişi OpenAI API'sine gönderilir. Gerçek veriyle kullanmadan önce kişisel veri yükümlülüklerini değerlendirin.
+
+## 🚀 Kurulum
+
+**Gereksinimler:** .NET 6 SDK, SQL Server (Express yeterli), OpenAI API anahtarı
+
+**1. Depoyu klonlayın**
+```bash
+git clone https://github.com/eeyuparslan/buyuk-veri-analitigi-tahminleme.git
 cd buyuk-veri-analitigi-tahminleme
-appsettings.json içindeki DefaultConnection değerini kendi SQL Server'ınıza göre düzenleyin.
-Veritabanını oluşturun:
+```
+
+**2. Veritabanı bağlantısını ayarlayın**
+
+`appsettings.json` içindeki `DefaultConnection` değerini kendi SQL Server'ınıza göre düzenleyin.
+
+**3. Veritabanını oluşturun**
+```bash
 dotnet tool install --global dotnet-ef --version 6.0.36
 dotnet ef migrations add InitialCreate
 dotnet ef database update
-OpenAI anahtarını tanımlayın:
+```
+
+**4. OpenAI anahtarını tanımlayın**
+```bash
 dotnet user-secrets init
 dotnet user-secrets set "OpenAI:ApiKey" "ANAHTARINIZ"
-Çalıştırın:
-dotnet run
+```
 
-Not: Depoda örnek veri yoktur. Grafiklerin ve tahminlerin çalışması için tabloları veriyle doldurmanız gerekir.
+**5. Çalıştırın**
+```bash
+dotnet run
+```
+
+> ℹ️ Depoda örnek veri yoktur. Grafikler ve tahminler için tabloları veriyle doldurmanız gerekir.
+
+## 🧭 Sayfalar
+
+| Adres | İçerik |
+|---|---|
+| `/Dashboard/Index` | Ana panel |
+| `/CustomerAnalytics/Index` | Müşteri analitiği |
+| `/CustomerDetail/Index/{id}` | Müşteri detayı ve AI analizi |
+| `/Forecast/PaymentMethodForecast` | Ödeme yöntemi tahmini |
+| `/Forecast/GermanyCitiesForecast` | Almanya şehir tahmini |
+| `/CustomerLoyalty/ItalyLoyaltyScore` | Sadakat skoru |
+| `/CustomerLoyalty/ItalyLoyaltyScoreWithML` | ML ile sadakat skoru |
+| `/İstatistik/Index` | İstatistikler |
+
+## 🗺 Yol Haritası
+
+- [ ] Örnek veri ve migration dosyaları
+- [ ] Kullanıcı girişi ve yetkilendirme
+- [ ] .NET'in güncel LTS sürümüne geçiş
+- [ ] Birim testleri
+
+## 👤 Geliştirici
+
+[@eeyuparslan](https://github.com/eeyuparslan)
+
